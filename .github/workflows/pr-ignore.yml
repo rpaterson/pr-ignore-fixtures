@@ -22,4 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: rpaterson/pr-ignore@claude/e2e-scratch
+      # The commit of PR Ignore that these pull requests were last checked with. Once PR Ignore
+      # is on its default branch, this can follow it with "@master".
+      - uses: rpaterson/pr-ignore@6a0c07569f60c89c29e64b548df6263c7f98dacf
