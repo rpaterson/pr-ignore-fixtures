@@ -1,0 +1,20 @@
+# Runs PR Ignore on the fixture pull requests, the way a repository that uses it would.
+name: PR Ignore
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  pr-ignore:
+    name: PR Ignore
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: rpaterson/pr-ignore@claude/e2e-scratch
