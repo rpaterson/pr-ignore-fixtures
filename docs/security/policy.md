@@ -1,3 +1,3 @@
 # Security policy
 
-Version 1 of the policy.
+Version 2 of the policy.

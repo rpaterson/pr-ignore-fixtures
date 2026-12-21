@@ -1,3 +1,3 @@
 export function main(): string {
-  return "v1";
+  return "v2";
 }
