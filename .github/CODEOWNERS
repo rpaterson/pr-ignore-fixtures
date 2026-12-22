@@ -1,0 +1,19 @@
+# Experiment: the .prignore rules of this repository, written as code owners.
+# The last matching pattern wins. A path without an owner needs no review.
+
+# Everything needs review ...
+* @rpaterson @pr-ignore-fixtures
+
+# ... except what .prignore matches.
+generated/
+*.lock
+/docs/**/*.md
+# "!docs/security/**" in .prignore: needs review after all.
+/docs/security/** @rpaterson @pr-ignore-fixtures
+
+# packages/app/.prignore
+/packages/app/snapshots/
+
+# The rules themselves always need review.
+.prignore @rpaterson @pr-ignore-fixtures
+/.github/CODEOWNERS @rpaterson @pr-ignore-fixtures
