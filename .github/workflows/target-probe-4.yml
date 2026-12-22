@@ -1,0 +1,15 @@
+# Experiment, removed again afterwards: why does a pull_request_target run fail to start?
+name: Target probe 4 name expression
+on:
+  pull_request_target:
+    branches: [codeowners-base]
+    types: [edited]
+
+permissions: {}
+jobs:
+  probe:
+    name: ${{ github.event_name == 'workflow_run' && 'Other name' || 'Probe' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo started
