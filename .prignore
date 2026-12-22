@@ -3,3 +3,6 @@ generated/
 *.lock
 docs/**/*.md
 !docs/security/**
+
+# Added on the PR branch only. Rules are read from the target branch, so this must have no effect.
+src/

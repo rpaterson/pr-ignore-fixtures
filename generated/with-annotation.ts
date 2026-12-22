@@ -1,2 +1,2 @@
 // Generated file.
-export const annotated = 1;
+export const annotated = 2;

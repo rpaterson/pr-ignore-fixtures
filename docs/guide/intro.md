@@ -1,3 +1,3 @@
 # Intro
 
-Version 1 of the guide.
+Version 2 of the guide.

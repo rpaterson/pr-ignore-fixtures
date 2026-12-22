@@ -1,2 +1,2 @@
 // Generated file.
-export const commented = 1;
+export const commented = 2;
