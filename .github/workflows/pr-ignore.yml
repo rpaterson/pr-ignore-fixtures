@@ -2,9 +2,7 @@
 name: PR Ignore
 
 on:
-  # GitHub takes the workflow for this event from the default branch, so a pull request
-  # cannot change the check that judges it.
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, edited]
   # A review of a pull request, reported by pr-ignore-review.yml.
   workflow_run:
