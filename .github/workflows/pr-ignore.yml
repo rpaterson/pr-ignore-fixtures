@@ -22,10 +22,10 @@ jobs:
     # by another name.
     name: ${{ github.event_name == 'workflow_run' && 'Re-run PR Ignore after review' || 'PR Ignore' }}
     # A review that only comments is not reported: there is nothing to run again.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       # The commit of PR Ignore that these pull requests were last checked with. Once PR Ignore
       # is on its default branch, this can follow it with "@master".
-      - uses: rpaterson/pr-ignore@dc83cfed7b3f0ae9f00bf3a3824c1e872455623a
+      - uses: rpaterson/pr-ignore@6e58a0037efcc81ee87c64b810f8426fd02cad80
