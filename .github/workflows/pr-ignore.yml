@@ -1,6 +1,7 @@
-# Experiment, not used by the tests: which run of a workflow does a required status check
-# follow? The check passes when the pull request's title, or the review that started the
-# run, contains the word "pass", and fails otherwise.
+# Experiment, not used by the tests: does a commit status satisfy a required status check, and
+# does the newest status win whichever event wrote it? The job writes the commit status
+# "PR Ignore": success when the pull request's title, or the review that started the run,
+# contains the word "pass", and failure otherwise. The job itself always succeeds.
 name: PR Ignore
 
 on:
@@ -9,17 +10,21 @@ on:
   pull_request_review:
     types: [submitted, dismissed]
 
-permissions: {}
+permissions:
+  statuses: write
 
 jobs:
-  pr-ignore:
-    name: PR Ignore
+  evaluate:
+    name: Evaluate
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Pass or fail as the title or the review says
+      - name: Write the commit status as the title or the review says
         env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
           WORD: ${{ github.event_name == 'pull_request_review' && github.event.review.body || github.event.pull_request.title }}
         run: |
           echo "Deciding on: $WORD"
-          case "$WORD" in *pass*) exit 0 ;; *) exit 1 ;; esac
+          case "$WORD" in *pass*) STATE=success ;; *) STATE=failure ;; esac
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context='PR Ignore' -f description="Written by a run that $GITHUB_EVENT_NAME started"
