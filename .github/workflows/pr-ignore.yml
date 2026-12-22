@@ -21,9 +21,11 @@ jobs:
     # itself. GitHub shows that job on the latest commit of the default branch, where it goes
     # by another name.
     name: ${{ github.event_name == 'workflow_run' && 'Re-run PR Ignore after review' || 'PR Ignore' }}
+    # A review that only comments is not reported: there is nothing to run again.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       # The commit of PR Ignore that these pull requests were last checked with. Once PR Ignore
       # is on its default branch, this can follow it with "@master".
-      - uses: rpaterson/pr-ignore@dc83cfed7b3f0ae9f00bf3a3824c1e872455623a
+      - uses: rpaterson/pr-ignore@3cbc3a571b054fcf5ecf0fd214c4f9c24bcc175c
