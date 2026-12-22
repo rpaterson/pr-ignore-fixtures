@@ -1,0 +1,22 @@
+# Experiment, removed again afterwards: what happens when a workflow listens for its own
+# runs? Only the run that the push started does anything; the runs that follow are skipped.
+name: Self probe
+
+on:
+  push:
+    branches: [master]
+    paths: [probe/trigger]
+  workflow_run:
+    workflows: [Self probe]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  probe:
+    name: Probe
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Started by $GITHUB_EVENT_NAME"

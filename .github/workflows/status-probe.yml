@@ -1,0 +1,22 @@
+# Experiment, removed again afterwards: may a run that a review started write a commit
+# status? It asks for the permission and tries.
+name: Status probe
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  statuses: write
+
+jobs:
+  probe:
+    name: Write a commit status
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=success -f context='Status probe' -f description='Written by a run that a review started'
