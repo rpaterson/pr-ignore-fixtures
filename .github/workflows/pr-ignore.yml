@@ -1,5 +1,6 @@
-# Experiment, not used by the tests: PR Ignore as a single workflow that also checks when a
-# pull request is reviewed, instead of running its earlier check again.
+# Experiment, not used by the tests: which run of a workflow does a required status check
+# follow? The check passes when the pull request's title, or the review that started the
+# run, contains the word "pass", and fails otherwise.
 name: PR Ignore
 
 on:
@@ -8,15 +9,17 @@ on:
   pull_request_review:
     types: [submitted, dismissed]
 
-permissions:
-  contents: read
-  pull-requests: read
+permissions: {}
 
 jobs:
   pr-ignore:
     name: PR Ignore
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      # A scratch build of PR Ignore that checks on pull_request_review as well.
-      - uses: rpaterson/pr-ignore@60cde92067bdba41ff13c9bb0c1c3842f0862b0f
+      - name: Pass or fail as the title or the review says
+        env:
+          WORD: ${{ github.event_name == 'pull_request_review' && github.event.review.body || github.event.pull_request.title }}
+        run: |
+          echo "Deciding on: $WORD"
+          case "$WORD" in *pass*) exit 0 ;; *) exit 1 ;; esac
