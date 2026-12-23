@@ -1,2 +1,4 @@
 generated/** linguist-generated
 late/** linguist-generated
+plain/** linguist-generated
+.gitattributes linguist-generated
